@@ -3,38 +3,30 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.StringTokenizer;
 
 public class BOJ28278 {
     public static void main(String[] args) throws IOException {
-        Deque<String> deque = new ArrayDeque<>();
-        BufferedReader br =
-                new BufferedReader(new InputStreamReader(System.in));
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-        int t = Integer.parseInt(br.readLine());
+        Deque<Integer> stack = new ArrayDeque<>();
 
-        for (int i = 0; i < t; i++) {
-            // 입력을 문자열 배열로 변경
-            String[] line = br.readLine().split(" ");
-            if (line.length == 2) {
-                deque.push(line[1]);
+        int n = Integer.parseInt(br.readLine());
+
+        for (int i = 0; i < n; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int cmd = Integer.parseInt(st.nextToken());
+            
+            if (cmd == 1) {
+                stack.addLast(Integer.parseInt(st.nextToken()));
+            } else if (cmd == 2) {
+                System.out.println(stack.isEmpty() ? -1 : stack.pollLast());
+            } else if (cmd == 3) {
+                System.out.println(stack.size());
+            } else if (cmd == 4) {
+                System.out.println(stack.isEmpty() ? 1 : 0);
             } else {
-                if (line[0].equals("2")) {
-                    if (deque.isEmpty()) {
-                        System.out.println(-1);
-                    } else {
-                        System.out.println(deque.pop());
-                    }
-                } else if (line[0].equals("3")) {
-                    System.out.println(deque.size());
-                } else if (line[0].equals("4")) {
-                    System.out.println(deque.isEmpty() ? 1 : 0);
-                } else {
-                    if (deque.isEmpty()) {
-                        System.out.println(-1);
-                    } else {
-                        System.out.println(deque.peek());
-                    }
-                }
+                System.out.println(stack.isEmpty() ? -1 : stack.peekLast());
             }
         }
     }
